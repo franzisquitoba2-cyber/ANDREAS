@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Normativa Académica · UMSA</title>
+<link rel="icon" type="image/png" href="logo-icono.png" onerror="this.remove()">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SISTEMA DE NORMATIVA ACADÉMICA — EXPEDIENTE DIGITAL
+   Tema visual: archivo institucional / carpeta de expedientes
+   ============================================================ */
+
+:root{
+  /* --- paleta inspirada en el logo (azul → verde → naranja → magenta) --- */
+  --paper: #ffffff;
+  --paper-alt: #f5f7fb;
+  --paper-deep: #e9edf4;
+  --navy-950: #17222f;
+  --navy-900: #1e2c3c;
+  --navy-800: #283c52;
+  --navy-700: #33506b;
+  --navy-600: #3f6486;
+  --gold-300: #ffb15e;
+  --gold-500: #f7921e;
+  --gold-600: #d2760f;
+  --stamp-red: #b6299b;
+  --stamp-red-dark: #8e1f7a;
+  --danger: #d9364f;
+  --danger-dark: #b02540;
+  --brand-blue: #1c7fd6;
+  --brand-cyan: #17b3d9;
+  --brand-green: #1fae66;
+  --ink-900: #212b3a;
+  --ink-700: #3c4a5c;
+  --ink-600: #5b6675;
+  --ink-400: #8b93a2;
+  --line: #e1e6ee;
+  --line-strong: #c6cddb;
+  --ok-600: #1fae66;
+  --paper-on-dark: #eef1f7;
+  --shadow-soft: 0 8px 24px -12px rgba(23,34,47,.35);
+  --shadow-deep: 0 24px 48px -20px rgba(23,34,47,.45);
+  --radius-tab: 10px 10px 0 0;
+  --radius-card: 6px;
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(181,142,47,.08), transparent 60%),
+    var(--paper);
+  color: var(--ink-900);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection{ background: var(--gold-300); color: var(--navy-950); }
+
+a{ color: inherit; text-decoration: none; }
+
+button{
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+:focus-visible{
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+img{ max-width: 100%; display:block; }
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* ============================================================
+   TEXTURA DE PAPEL DE FONDO (sutil)
+   ============================================================ */
+.paper-texture{
+  position: fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(27,27,24,.015) 0px, rgba(27,27,24,.015) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode: multiply;
+  opacity:.6;
+}
+
+/* ============================================================
+   FRANJA SUPERIOR INSTITUCIONAL
+   ============================================================ */
+.top-band{
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(180deg, var(--navy-950), var(--navy-900));
+  color: var(--paper-on-dark);
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--brand-blue), var(--brand-green), var(--gold-500), var(--stamp-red)) 1;
+}
+
+.top-band__inner{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 28px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.institution-mark{
+  display:flex;
+  align-items:center;
+  gap: 16px;
+}
+
+.brand-badge{
+  flex: none;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px 12px;
+  display:flex;
+  align-items:center;
+  box-shadow: 0 6px 16px -4px rgba(0,0,0,.35);
+}
+
+.brand-badge__img{
+  height: 42px;
+  width: auto;
+  display:block;
+}
+
+.institution-mark__text .label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  opacity: .85;
+}
+
+.institution-mark__text h1{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 2px 0 0;
+  letter-spacing: .01em;
+  color: var(--paper-on-dark);
+}
+
+.course-plate{
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid rgba(217,187,106,.35);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255,255,255,.03);
+}
+
+.course-plate__cell{
+  padding: 8px 14px;
+  border-right: 1px solid rgba(217,187,106,.2);
+}
+.course-plate__cell:last-child{ border-right: none; }
+
+.course-plate__cell .k{
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  opacity: .8;
+  display:block;
+  margin-bottom: 3px;
+}
+
+.course-plate__cell [data-field]{
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--paper-on-dark);
+  min-height: 18px;
+}
+
+.session-actions{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.btn{
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 3px;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+
+.btn--ghost-light{
+  color: var(--paper-on-dark);
+  border: 1px solid rgba(242,236,216,.35);
+}
+.btn--ghost-light:hover{ background: rgba(242,236,216,.08); }
+
+.btn--gold{
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--navy-950);
+  box-shadow: 0 6px 14px -6px rgba(181,142,47,.6);
+}
+.btn--gold:hover{ transform: translateY(-1px); box-shadow: 0 10px 20px -8px rgba(181,142,47,.7); }
+
+.btn--stamp{
+  background: var(--stamp-red);
+  color: var(--paper-on-dark);
+  box-shadow: 0 6px 14px -6px rgba(140,47,47,.55);
+}
+.btn--stamp:hover{ transform: translateY(-1px); background: var(--stamp-red-dark); }
+
+.btn--outline-navy{
+  border: 1.5px solid var(--navy-800);
+  color: var(--navy-800);
+  background: transparent;
+}
+.btn--outline-navy:hover{ background: var(--navy-800); color: var(--paper-on-dark); }
+
+.btn--sm{ font-size: 12px; padding: 6px 12px; }
+.btn--icon{ display:inline-flex; align-items:center; gap:6px; }
+.btn--icon svg{ width:14px; height:14px; }
+.btn--full{ width:100%; justify-content:center; }
+.btn[disabled]{ opacity:.4; cursor:not-allowed; pointer-events:none; }
+
+/* ============================================================
+   BARRA DE NAVEGACIÓN — ESTILO PESTAÑAS DE CARPETA (folder tabs)
+   ============================================================ */
+.folder-nav{
+  position: sticky; top:0; z-index: 40;
+  background: var(--paper-alt);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.folder-nav__inner{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab{
+  position: relative;
+  padding: 13px 20px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-600);
+  background: var(--paper-deep);
+  border: 1px solid var(--line-strong);
+  border-bottom: none;
+  border-radius: var(--radius-tab);
+  transform: translateY(2px);
+  transition: transform .18s ease, background .18s ease, color .18s ease;
+  flex: none;
+  display:flex;
+  align-items:center;
+  gap: 6px;
+}
+
+.tab:hover{ color: var(--navy-900); transform: translateY(0); }
+
+.tab.is-active{
+  background: var(--paper);
+  color: var(--navy-950);
+  transform: translateY(0);
+  border-bottom: 1px solid var(--paper);
+  box-shadow: 0 -2px 0 var(--gold-500) inset;
+}
+
+.tab .chev{
+  width: 9px; height: 9px;
+  transition: transform .2s ease;
+}
+.tab.has-menu[aria-expanded="true"] .chev{ transform: rotate(180deg); }
+
+.tab-search{
+  margin-left: auto;
+  flex: none;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 4px;
+}
+
+.tab-search input{
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--paper);
+  width: 210px;
+  color: var(--ink-900);
+}
+.tab-search input:focus{ border-color: var(--gold-500); }
+
+.tab-search__btn{
+  background: var(--navy-900);
+  color: var(--paper-on-dark);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 3px;
+  letter-spacing: .04em;
+}
+.tab-search__btn:hover{ background: var(--navy-700); }
+
+/* --- menú desplegable de pestaña ---
+   position: fixed a propósito: el contenedor de pestañas tiene
+   scroll horizontal (overflow-x), y con position:absolute el
+   menú quedaba recortado por ese scroll. Con fixed, el menú se
+   posiciona con JS respecto al botón y no lo recorta nada. */
+.tab-menu{
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 240px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--gold-500);
+  box-shadow: var(--shadow-deep);
+  padding: 6px;
+  display: none;
+  z-index: 500;
+}
+.tab-menu.is-open{ display:block; animation: menuDrop .16s ease; }
+
+@keyframes menuDrop{
+  from{ opacity:0; transform: translateY(-6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.tab-menu__item{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap:8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 3px;
+  color: var(--ink-700);
+}
+.tab-menu__item:hover{ background: var(--paper-alt); color: var(--navy-950); }
+
+.tab-menu__item .count{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-400);
+  background: var(--paper-deep);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL — EXPEDIENTE (visor izq + contenido der)
+   ============================================================ */
+.workspace{
+  position: relative; z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* --- VISOR (panel izquierdo) --- */
+.dossier{
+  position: sticky;
+  top: 84px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.dossier__tab-label{
+  background: var(--navy-950);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+}
+
+.dossier__body{
+  padding: 26px 22px 22px;
+  min-height: 360px;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* --- estado por defecto: emblema del tema --- */
+.dossier__emblem{
+  width: 168px; height: 168px;
+  margin-bottom: 18px;
+}
+
+.dossier__default h2{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--navy-950);
+  line-height: 1.25;
+}
+
+.dossier__default p{
+  font-size: 12.5px;
+  color: var(--ink-600);
+  margin: 0;
+}
+
+/* --- estado activo: documento seleccionado --- */
+.dossier__doc{ display:none; width:100%; text-align:left; }
+.dossier__doc.is-visible{ display:block; animation: fadeUp .25s ease; }
+
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.dossier__doc-eyebrow{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 6px;
+  display:block;
+}
+
+.dossier__doc-title{
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-950);
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.dossier__doc-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  color: var(--ink-600);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.dossier__doc-meta strong{ color: var(--ink-900); }
+
+.dossier__doc-desc{
+  font-size: 13px;
+  color: var(--ink-700);
+  margin: 0 0 18px;
+}
+
+.dossier__preview{
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-alt);
+  padding: 14px;
+  margin-bottom: 16px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.dossier__preview svg{ width: 30px; height:30px; flex:none; color: var(--stamp-red); }
+.dossier__preview span{ font-size: 12px; color: var(--ink-600); word-break: break-word; }
+
+.dossier__doc-actions{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- sello de verificación (elemento firma del diseño) --- */
+.seal-stamp{
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 92px; height: 92px;
+  opacity: 0;
+  color: var(--stamp-red);
+  transform: scale(1.5) rotate(-18deg);
+  pointer-events: none;
+}
+.seal-stamp.is-stamping{
+  animation: stampIn .55s cubic-bezier(.2,1.6,.4,1) forwards;
+}
+@keyframes stampIn{
+  0%{ opacity:0; transform: scale(1.9) rotate(-22deg); }
+  55%{ opacity:.95; transform: scale(.94) rotate(-10deg); }
+  75%{ opacity:.9; transform: scale(1.04) rotate(-13deg); }
+  100%{ opacity:.85; transform: scale(1) rotate(-12deg); }
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL (derecha)
+   ============================================================ */
+.content{
+  min-width: 0;
+}
+
+.section{ display:none; }
+.section.is-active{ display:block; animation: fadeUp .3s ease; }
+
+.section__header{
+  display:flex;
+  align-items:flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--navy-950);
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+}
+
+.section__title{
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy-950);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.section__date{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-400);
+  margin-top: 6px;
+  display:block;
+}
+
+.section__toolbar{
+  display:flex;
+  gap: 10px;
+  padding: 8px 0 0;
+}
+
+.section__lede{
+  font-size: 14.5px;
+  color: var(--ink-700);
+  max-width: 72ch;
+  margin: 18px 0 26px;
+}
+
+.subhead{
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-950);
+  margin: 0 0 14px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+.subhead::before{
+  content: "";
+  width: 20px; height: 2px;
+  background: var(--gold-500);
+  display:inline-block;
+}
+
+/* ============================================================
+   TABLA ESTILO LIBRO MAYOR (ledger)
+   ============================================================ */
+.ledger-wrap{
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 34px;
+}
+
+table.ledger{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger thead th{
+  background: var(--navy-950);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.ledger thead th.col-num{ width: 90px; }
+.ledger thead th.col-file{ width: 190px; }
+.ledger thead th.col-actions{ width: 140px; text-align:right; }
+
+.ledger tbody tr{
+  border-bottom: 1px solid var(--line);
+  transition: background .15s ease;
+}
+.ledger tbody tr:nth-child(even){ background: rgba(231,221,196,.35); }
+.ledger tbody tr:hover{ background: rgba(181,142,47,.08); }
+.ledger tbody tr.is-hidden{ display:none; }
+
+.ledger td{
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--ink-800);
+  vertical-align: top;
+}
+
+.ledger td.col-num{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--navy-800);
+}
+
+.ledger td .detalle-title{
+  font-weight: 600;
+  color: var(--ink-900);
+  display:block;
+  margin-bottom: 3px;
+}
+.ledger td .detalle-sub{
+  font-size: 11.5px;
+  color: var(--ink-400);
+}
+
+.file-pill{
+  display:inline-flex;
+  align-items:center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--navy-700);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy-800);
+  background: rgba(31,61,99,.05);
+  transition: background .15s ease, color .15s ease;
+}
+.file-pill:hover{ background: var(--navy-800); color: var(--paper-on-dark); }
+.file-pill svg{ width:13px; height:13px; }
+
+.row-actions{
+  display:flex;
+  gap: 6px;
+  justify-content:flex-end;
+}
+
+.icon-btn{
+  width: 30px; height: 30px;
+  border-radius: 3px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-600);
+  transition: all .15s ease;
+}
+.icon-btn:hover{ border-color: var(--navy-800); color: var(--navy-800); background: rgba(31,61,99,.06); }
+.icon-btn.danger:hover{ border-color: var(--stamp-red); color: var(--stamp-red); background: rgba(140,47,47,.06); }
+.icon-btn svg{ width:14px; height:14px; }
+
+.empty-row td{
+  text-align:center;
+  padding: 34px 16px;
+  color: var(--ink-400);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ============================================================
+   TARJETAS DE INTEGRANTES
+   ============================================================ */
+.roster-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.roster-card{
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roster-card::before{
+  content:"";
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, var(--gold-500), var(--navy-800));
+}
+
+.roster-card__avatar{
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--navy-950);
+  color: var(--gold-300);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.roster-card__name{ font-weight: 700; font-size: 14.5px; color: var(--ink-900); }
+.roster-card__role{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--gold-600);
+}
+.roster-card__remove{
+  align-self:flex-start;
+  font-size: 11px;
+  color: var(--stamp-red);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.roster-card__remove:hover{ text-decoration: underline; }
+
+.roster-add-card{
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--ink-400);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .15s ease, color .15s ease;
+  min-height: 128px;
+}
+.roster-add-card:hover{ border-color: var(--gold-500); color: var(--gold-600); }
+.roster-add-card svg{ width:22px; height:22px; }
+
+/* ============================================================
+   SECCIONES INSTITUCIONALES GENÉRICAS (stub content)
+   ============================================================ */
+.info-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.info-card{
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+.info-card h3{
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  margin: 0 0 8px;
+  color: var(--navy-950);
+}
+.info-card p{
+  font-size: 12.8px;
+  color: var(--ink-600);
+  margin: 0;
+}
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+.modal-backdrop{
+  position: fixed; inset:0;
+  background: rgba(13,27,46,.55);
+  backdrop-filter: blur(2px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-backdrop.is-open{ display:flex; animation: fadeUp .18s ease; }
+
+.modal{
+  width: 100%;
+  max-width: 460px;
+  background: var(--paper);
+  border-radius: 6px;
+  border-top: 4px solid var(--gold-500);
+  box-shadow: var(--shadow-deep);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.modal--wide{ max-width: 760px; }
+
+.modal__head{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.modal__head h3{
+  font-family: var(--font-display);
+  font-size: 19px;
+  margin:0;
+  color: var(--navy-950);
+}
+.modal__close{
+  width: 30px; height:30px;
+  border-radius: 3px;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--ink-600);
+}
+.modal__close:hover{ background: var(--paper-alt); color: var(--stamp-red); }
+
+.modal__body{ padding: 20px 22px 6px; }
+.modal__footer{ padding: 16px 22px 22px; display:flex; gap:10px; justify-content:flex-end; }
+
+.field{ margin-bottom: 16px; }
+.field label{
+  display:block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-600);
+  margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="number"],
+.field select,
+.field textarea{
+  width: 100%;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink-900);
+}
+.field input:focus, .field select:focus, .field textarea:focus{ border-color: var(--gold-500); }
+.field textarea{ resize: vertical; min-height: 64px; }
+
+.field-file{
+  border: 2px dashed var(--line-strong);
+  border-radius: 4px;
+  padding: 18px;
+  text-align:center;
+  cursor:pointer;
+  transition: border-color .15s ease, background .15s ease;
+  position: relative;
+}
+.field-file:hover{ border-color: var(--gold-500); background: rgba(181,142,47,.05); }
+.field-file input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+.field-file svg{ width:22px; height:22px; color: var(--ink-400); margin-bottom:6px; }
+.field-file .fname{ font-size:12px; font-weight:600; color: var(--navy-800); margin-top:4px; }
+
+.helper-text{ font-size: 11.5px; color: var(--ink-400); margin-top: 6px; }
+
+.toggle-row{
+  display:flex;
+  gap: 8px;
+}
+.toggle-opt{
+  flex:1;
+  text-align:center;
+  padding: 9px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+.toggle-opt input{ display:none; }
+.toggle-opt.is-checked{
+  background: var(--navy-950);
+  color: var(--gold-300);
+  border-color: var(--navy-950);
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+.toast-stack{
+  position: fixed;
+  bottom: 22px; right: 22px;
+  display:flex; flex-direction:column; gap:10px;
+  z-index: 200;
+}
+.toast{
+  background: var(--navy-950);
+  color: var(--paper-on-dark);
+  border-left: 4px solid var(--gold-500);
+  padding: 13px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-deep);
+  max-width: 320px;
+  animation: toastIn .25s ease;
+}
+.toast.toast--danger{ border-left-color: var(--stamp-red); }
+@keyframes toastIn{
+  from{ opacity:0; transform: translateX(20px); }
+  to{ opacity:1; transform: translateX(0); }
+}
+.toast.is-leaving{ animation: toastOut .2s ease forwards; }
+@keyframes toastOut{ to{ opacity:0; transform: translateX(20px); } }
+
+/* ============================================================
+   PIE INSTITUCIONAL
+   ============================================================ */
+.foot{
+  background: var(--navy-950);
+  color: rgba(242,236,216,.65);
+  padding: 26px 28px;
+  margin-top: 40px;
+}
+.foot__inner{
+  max-width: 1320px;
+  margin: 0 auto;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+}
+.foot__inner strong{ color: var(--gold-300); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 980px){
+  .workspace{ grid-template-columns: 1fr; }
+  .dossier{ position: static; }
+  .top-band__inner{ grid-template-columns: 1fr; }
+  .course-plate{ grid-template-columns: 1fr; }
+  .course-plate__cell{ border-right:none; border-bottom: 1px solid rgba(217,187,106,.2); }
+}
+
+@media (max-width: 640px){
+  .section__title{ font-size: 24px; }
+  .tab-search input{ width: 140px; }
+  .ledger thead th.col-file, .ledger td.col-file{ display:none; }
+}
+
+@media (max-width: 780px){
+  .top-band__inner{ padding: 14px 18px; }
+  .folder-nav__inner{ padding: 0 18px; }
+  .workspace{ padding: 24px 18px 60px; gap: 20px; }
+  .foot__inner{ flex-direction: column; align-items:flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============================================================
+   BARRA DE ESTADÍSTICAS (resumen del repositorio)
+   ============================================================ */
+.stat-bar{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.stat-bar__cell{
+  background: var(--paper);
+  padding: 16px 18px;
+  text-align: center;
+}
+.stat-bar__cell .num{
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy-950);
+  display:block;
+  line-height: 1;
+}
+.stat-bar__cell .lbl{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-top: 6px;
+  display:block;
+}
+
+/* ============================================================
+   TOOLTIP DE AYUDA (uso ligero, accesible por teclado)
+   ============================================================ */
+.help-hint{
+  position: relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width: 16px; height:16px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-400);
+  color: var(--ink-400);
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 6px;
+  cursor: help;
+}
+.help-hint:hover::after,
+.help-hint:focus-visible::after{
+  content: attr(data-hint);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-950);
+  color: var(--paper-on-dark);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11.5px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  width: 200px;
+  text-align: left;
+  z-index: 60;
+  box-shadow: var(--shadow-deep);
+}
+
+/* ============================================================
+   VISTA PREVIA DE PDF EN EL EXPEDIENTE
+   ============================================================ */
+.dossier__preview-frame{
+  width: 100%;
+  height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-alt);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.dossier__preview-frame iframe{
+  width: 100%;
+  height: 100%;
+  border: none;
+  display:block;
+}
+.dossier__preview-fallback{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 14px;
+  font-size: 12px;
+  color: var(--ink-600);
+}
+.dossier__preview-fallback svg{ width:26px; height:26px; flex:none; color: var(--stamp-red); }
+
+/* ============================================================
+   IMPRESIÓN — versión limpia para PDF del navegador
+   ============================================================ */
+@media print{
+  .top-band, .folder-nav, .foot, .dossier, .modal-backdrop,
+  .toast-stack, .section__toolbar, .row-actions, .icon-btn,
+  .roster-card__remove, .roster-add-card, .seal-stamp{ display:none !important; }
+  .workspace{ grid-template-columns: 1fr; padding: 0; }
+  .section{ display:block !important; page-break-after: always; }
+  body{ background: #fff; }
+  .ledger-wrap, .roster-card, .info-card{ box-shadow:none; border: 1px solid #999; }
+}
+
+.notice-academico{
+  display:flex;
+  gap: 14px;
+  align-items:flex-start;
+  background: var(--paper-alt);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+  margin: 18px 0 26px;
+  max-width: 72ch;
+}
+.notice-academico__icon{
+  width: 22px; height:22px;
+  flex: none;
+  color: var(--gold-600);
+  margin-top: 2px;
+}
+.notice-academico strong{
+  display:block;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  color: var(--navy-950);
+  margin-bottom: 4px;
+}
+.notice-academico p{
+  font-size: 13px;
+  color: var(--ink-600);
+  margin: 0;
+  line-height: 1.55;
+}
+.ia-panel{
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.ia-panel__config{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.ia-panel__config .field{ margin-bottom:0; }
+#iaNormaSelect{
+  width:100%;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink-900);
+}
+.ia-chat{
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+  min-height: 140px;
+  max-height: 420px;
+  overflow-y:auto;
+  padding: 4px 2px 8px;
+  margin-bottom: 14px;
+}
+.ia-chat__empty{
+  font-size: 13px;
+  color: var(--ink-400);
+  font-style: italic;
+  text-align:center;
+  padding: 30px 10px;
+}
+.ia-msg{
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13.3px;
+  line-height:1.5;
+  white-space: pre-wrap;
+}
+.ia-msg--user{
+  align-self:flex-end;
+  background: var(--navy-950);
+  color: var(--paper-on-dark);
+  border-bottom-right-radius: 2px;
+}
+.ia-msg--ia{
+  align-self:flex-start;
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-900);
+  border-bottom-left-radius: 2px;
+}
+.ia-msg--loading{ color: var(--ink-400); font-style: italic; }
+.ia-chat__input{ display:flex; gap: 10px; align-items:flex-end; }
+.ia-chat__input textarea{
+  flex:1;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  min-height: 46px;
+  max-height: 140px;
+  resize: vertical;
+}
+
+.ia-chat__input .btn{ flex:none; height:46px; }
+@media (max-width: 640px){ .ia-panel__config{ grid-template-columns: 1fr; } }
+
+.trabajo-card{
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trabajo-card::before{
+  content:"";
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, var(--gold-500), var(--navy-800));
+}
+.trabajo-card__title{ font-weight: 700; font-size: 14.5px; color: var(--ink-900); }
+.trabajo-card__actions{ display:flex; gap: 8px; flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div class="paper-texture" aria-hidden="true"></div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ============ FRANJA SUPERIOR ============ -->
+<header class="top-band">
+  <div class="top-band__inner">
+    <div class="institution-mark">
+      <div class="brand-badge">
+        <img src="logo-icono.png" alt="Auditoría Innovadora" class="brand-badge__img"
+             onerror="this.onerror=null;this.src='LOGO.png';">
+      </div>
+      <div class="institution-mark__text">
+        <span class="label">Universidad Mayor de San Andrés</span>
+        <h1 contenteditable="true" spellcheck="false">Carrera de Auditoría</h1>
+      </div>
+    </div>
+
+    <div class="course-plate">
+      <div class="course-plate__cell">
+        <span class="k">Materia</span>
+        <div data-field="materia">Gabinete de Auditoria de Sistemas CPA-505</div>
+      </div>
+      <div class="course-plate__cell">
+        <span class="k">Docente</span>
+        <div data-field="docente">Lic. — Mendoza Condori Salomon</div>
+      </div>
+      <div class="course-plate__cell">
+        <span class="k">Tema</span>
+        <div data-field="tema">Buscador de Normas Nacionales e Internacionales</div>
+      </div>
+    </div>
+
+    <div class="session-actions">
+      
+    </div>
+  </div>
+</header>
+
+<!-- ============ NAV / PESTAÑAS DE CARPETA ============ -->
+<nav class="folder-nav" aria-label="Navegación de secciones">
+  <div class="folder-nav__inner" id="tabRow">
+
+    <button class="tab" data-target="quienes" type="button">Introduccion</button>
+
+    <div style="position:relative;">
+      <button class="tab has-menu" id="tabNormativa" aria-haspopup="true" aria-expanded="false" type="button">
+        Normativas
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="tab-menu" id="menuNormativa" role="menu">
+        <button class="tab-menu__item" data-target="nacional" role="menuitem" type="button">
+          <span>Informe · Normativa nacional</span>
+          <span class="count" id="countNacional">0</span>
+        </button>
+        <button class="tab-menu__item" data-target="internacional" role="menuitem" type="button">
+          <span>Informe · Normativa internacional</span>
+          <span class="count" id="countInternacional">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="position:relative;">
+      <button class="tab has-menu" id="tabAfiliados" aria-haspopup="true" aria-expanded="false" type="button">
+        Grupo
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="tab-menu" id="menuAfiliados" role="menu">
+        <button class="tab-menu__item" data-target="integrantes" role="menuitem" type="button">
+          <span>Integrantes del grupo</span>
+          <span class="count" id="countIntegrantes">0</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="tab" data-target="consejo" type="button">Consejo técnico</button>
+    <button class="tab" data-target="etica" type="button">Trabajo realizado</button>
+    <button class="tab" data-target="deportes" type="button">Asistente IA</button>
+    <button class="tab" data-target="servicios" type="button">Servicios</button>
+
+    <div class="tab-search">
+      <input type="text" id="searchInput" placeholder="Buscar normativa..." aria-label="Buscador de normativa">
+      <button class="tab-search__btn" id="searchBtn" type="button">Buscar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ WORKSPACE ============ -->
+<div class="workspace">
+
+  <!-- ===== VISOR / EXPEDIENTE (izquierda) ===== -->
+  <aside class="dossier" id="dossier">
+    <div class="dossier__tab-label">Expediente activo</div>
+    <div class="dossier__body">
+
+      <div class="dossier__default" id="dossierDefault">
+        <img class="dossier__emblem" src="logo-completo.png" alt="Auditoría Innovadora"
+             onerror="this.onerror=null;this.src='LOGO.png';">
+        <h2>Sistema de Normativa</h2>
+        <p>Seleccioná un documento de las tablas para ver su ficha, ver el detalle y descargarlo desde aquí.</p>
+      </div>
+
+      <div class="dossier__doc" id="dossierDoc">
+        <span class="dossier__doc-eyebrow" id="docEyebrow">Normativa</span>
+        <h3 class="dossier__doc-title" id="docTitle">—</h3>
+        <div class="dossier__doc-meta">
+          <span>N°: <strong id="docNum">—</strong></span>
+          <span>Tipo: <strong id="docTipo">—</strong></span>
+          <span>Cargado: <strong id="docFecha">—</strong></span>
+        </div>
+        <p class="dossier__doc-desc" id="docDesc">—</p>
+
+        <!-- vista previa embebida del PDF -->
+        <div class="dossier__preview-frame" id="docPreviewFrame">
+          <iframe id="docPreviewIframe" src="" title="Vista previa del documento" loading="lazy"></iframe>
+        </div>
+
+        <div class="dossier__preview">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 2h9l5 5v15H6V2z" stroke="currentColor" stroke-width="1.6"/><path d="M15 2v5h5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span id="docFileName">archivo.pdf</span>
+        </div>
+        <div class="dossier__doc-actions">
+          <a class="btn btn--stamp btn--icon btn--sm" id="docDownload" download>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9m0 0l-3.5-3.5M8 10l3.5-3.5M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Descargar
+          </a>
+          <button class="btn btn--outline-navy btn--icon btn--sm" id="docView" type="button">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/></svg>
+            Ver en pestaña nueva
+          </button>
+        </div>
+      </div>
+    </div>
+    <svg class="seal-stamp" id="sealStamp" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="3"/>
+      <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/>
+      <text x="50" y="30" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1">VALIDADO</text>
+      <text x="50" y="76" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="6" letter-spacing="1">SIST. ACADÉMICO</text>
+      <path d="M35 50 l10 10 20 -22" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </aside>
+
+  <!-- ===== CONTENIDO (derecha) ===== -->
+  <main class="content">
+
+    <!-- ---------- QUIÉNES SOMOS ---------- -->
+    <section class="section" id="sec-quienes">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Descripcion de la pagina</h2>
+          <span class="section__date">UwU</span>
+        </div>
+      </div>
+      <p class="section__lede">Espacio académico donde se centraliza la normativa nacional e internacional aplicable a la materia, junto con los informes elaborados por los integrantes del grupo. El sistema permite cargar, consultar, buscar y descargar la documentación de referencia utilizada durante el curso.</p>
+
+      <div class="stat-bar" id="statBar">
+        <div class="stat-bar__cell"><span class="num" id="statNacional">0</span><span class="lbl">Normativa nacional</span></div>
+        <div class="stat-bar__cell"><span class="num" id="statInternacional">0</span><span class="lbl">Normativa internacional</span></div>
+        <div class="stat-bar__cell"><span class="num" id="statIntegrantes">0</span><span class="lbl">Integrantes</span></div>
+        <div class="stat-bar__cell"><span class="num" id="statTotal">0</span><span class="lbl">Documentos totales</span></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Objetivo</h3>
+          <p>Ordenar en un solo lugar la normativa nacional e internacional de sistemas revisada en clase, con acceso rápido a cada archivo.</p>
+        </div>
+        <div class="info-card">
+          <h3>Alcance</h3>
+          <p>Incluye normas técnicas internacionales (ISO/IEC, IEEE) y normativa nacional boliviana vinculada a tecnologías de la información.</p>
+        </div>
+        <div class="info-card">
+          <h3>Uso</h3>
+          <p>Cada integrante puede agregar un informe con su archivo correspondiente; el docente puede revisarlos desde las pestañas superiores.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- NORMATIVA NACIONAL ---------- -->
+    <section class="section" id="sec-nacional">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Informe: Normativa Nacional</h2>
+          <span class="section__date" id="fechaNacional">Actualizado —</span>
+        </div>
+        <div class="section__toolbar">
+          <button class="btn btn--gold btn--icon btn--sm" data-open-modal="nacional">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Agregar informe
+          </button>
+          <span class="help-hint" tabindex="0" data-hint="Cargá el número de norma, el detalle y el archivo correspondiente.">?</span>
+          <button class="btn btn--outline-navy btn--sm" data-clear="nacional">Eliminar todo</button>
+        </div>
+      </div>
+      <div class="notice-academico">
+  <svg class="notice-academico__icon" viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 9v6c0 1.5 2.5 3 6 3s6-1.5 6-3V9" stroke="currentColor" stroke-width="1.6"/></svg>
+  <div>
+    <strong>Aviso académico</strong>
+    <p>Este trabajo es realizado con fines didácticos, como parte de las actividades prácticas de la materia Gabinete de Auditoría de Sistemas (CPA-505), Carrera de Auditoría — UMSA. La normativa recopilada en esta sección tiene un propósito exclusivamente educativo y de consulta interna del grupo; no reemplaza la revisión de las fuentes oficiales vigentes ni constituye asesoría legal o profesional.</p>
+  </div>
+</div>
+
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th class="col-num">N°</th>
+              <th>Detalle</th>
+              <th class="col-file">Archivo</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyNacional"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- NORMATIVA INTERNACIONAL ---------- -->
+    <section class="section" id="sec-internacional">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Informe: Normativa Internacional</h2>
+          <span class="section__date" id="fechaInternacional">Actualizado —</span>
+        </div>
+        <div class="section__toolbar">
+          <button class="btn btn--gold btn--icon btn--sm" data-open-modal="internacional">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Agregar informe
+          </button>
+          <button class="btn btn--outline-navy btn--sm" data-clear="internacional">Eliminar todo</button>
+        </div>
+      </div>
+      <p class="section__lede">Normas técnicas y estándares internacionales de referencia para sistemas de información (ISO/IEC, IEEE, entre otros).</p>
+
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th class="col-num">N°</th>
+              <th>Detalle</th>
+              <th class="col-file">Archivo</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyInternacional"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- INTEGRANTES ---------- -->
+    <section class="section" id="sec-integrantes">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Integrantes</h2>
+          <span class="section__date">Grupo de trabajo</span>
+        </div>
+      </div>
+      <p class="section__lede">Miembros del grupo responsables de la recopilación y carga de la normativa.</p>
+
+      <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <!-- ---------- CONSEJO TÉCNICO ---------- -->
+    <section class="section" id="sec-consejo">
+      <div class="section__header">
+        <div><h2 class="section__title">Consejo Técnico</h2><span class="section__date">Área institucional</span></div>
+      </div>
+      <p class="section__lede">Instancia encargada de la revisión técnica de los informes y del cumplimiento de los estándares de calidad de la documentación presentada.</p>
+      <div class="info-grid">
+        <div class="info-card"><h3>Revisión de informes</h3><p>Verifica que cada informe cargado cuente con detalle, referencia normativa y archivo adjunto.</p></div>
+        <div class="info-card"><h3>Actualización normativa</h3><p>Sugiere la incorporación de nuevas normas nacionales e internacionales al repositorio.</p></div>
+      </div>
+    </section>
+
+    <!-- ---------- TRABAJO REALIZADO ---------- -->
+<section class="section" id="sec-etica">
+  <div class="section__header">
+    <div><h2 class="section__title">Trabajo Realizado</h2><span class="section__date">Documentos finales del grupo</span></div>
+  </div>
+  <p class="section__lede">Carátula e informes finales elaborados por el grupo para la materia.</p>
+  <div class="roster-grid" id="trabajoGrid"></div>
+</section>
+
+    <!-- ---------- ASISTENTE IA ---------- -->
+<section class="section" id="sec-deportes">
+  <div class="section__header">
+    <div><h2 class="section__title">Asistente IA</h2><span class="section__date">Consultas sobre normativa (Gemini)</span></div>
+  </div>
+  <p class="section__lede">Seleccioná una norma cargada en el sistema y preguntale a la IA sobre su contenido o aplicación.</p>
+
+  <div class="ia-panel">
+    <div class="ia-panel__config">
+      <div class="field">
+        <label for="iaApiKey">Clave de API de Gemini</label>
+        <input type="text" id="iaApiKey" placeholder="Pegá acá tu API key de Google AI Studio">
+        <p class="helper-text">Se guarda solo en este navegador (localStorage).</p>
+      </div>
+      <div class="field">
+        <label for="iaNormaSelect">Norma seleccionada</label>
+        <select id="iaNormaSelect"></select>
+      </div>
+    </div>
+
+    <div class="ia-chat" id="iaChat">
+      <div class="ia-chat__empty" id="iaChatEmpty">Elegí una norma y escribí tu pregunta para empezar.</div>
+    </div>
+
+    <div class="ia-chat__input">
+      <textarea id="iaPregunta" placeholder="Ej: ¿Qué obligaciones establece esta norma?"></textarea>
+      <button class="btn btn--stamp btn--icon" id="iaEnviar" type="button">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Preguntar
+      </button>
+    </div>
+  </div>
+</section>
+
+    <!-- ---------- SERVICIOS ---------- -->
+    <section class="section" id="sec-servicios">
+      <div class="section__header">
+        <div><h2 class="section__title">Servicios</h2><span class="section__date">Área institucional</span></div>
+      </div>
+      <p class="section__lede">Servicios de apoyo disponibles para los integrantes del grupo dentro del sistema.</p>
+      <div class="info-grid">
+        <div class="info-card"><h3>Carga de documentos</h3><p>Adjuntá tus informes y quedan disponibles al instante para el resto del grupo.</p></div>
+        <div class="info-card"><h3>Buscador</h3><p>Encontrá cualquier norma por número, palabra clave o tipo desde la barra superior.</p></div>
+        <div class="info-card"><h3>Descarga</h3><p>Cada archivo puede descargarse o visualizarse directamente desde el expediente.</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ PIE ============ -->
+<footer class="foot">
+  <div class="foot__inner">
+    <span><strong>UMSA</strong> · Carrera de Auditoría · Sistema de Normativa Académica</span>
+    <span style="display:flex; align-items:center; gap:16px;">
+      <button class="btn btn--ghost-light btn--sm" id="btnReset" type="button" style="border-color:rgba(242,236,216,.3);">Restablecer datos de ejemplo</button>
+      <span id="footYear"></span>
+    </span>
+  </div>
+</footer>
+
+<!-- ============ MODAL: AGREGAR INFORME ============ -->
+<div class="modal-backdrop" id="modalInforme">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalInformeTitle">
+    <div class="modal__head">
+      <h3 id="modalInformeTitle">Agregar informe</h3>
+      <button class="modal__close" data-close-modal type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="fNumero">N° de norma</label>
+        <input type="text" id="fNumero" placeholder="Ej. ISO/IEC 27001">
+      </div>
+      <div class="field">
+        <label for="fDetalle">Detalle</label>
+        <input type="text" id="fDetalle" placeholder="Nombre / título de la norma">
+      </div>
+      <div class="field">
+        <label for="fSub">Subtítulo (opcional)</label>
+        <input type="text" id="fSub" placeholder="Breve descripción">
+      </div>
+      <div class="field">
+        <label>Tipo de normativa</label>
+        <div class="toggle-row" id="tipoToggle">
+          <label class="toggle-opt is-checked" data-val="nacional">
+            <input type="radio" name="tipoNorma" value="nacional" checked> Nacional
+          </label>
+          <label class="toggle-opt" data-val="internacional">
+            <input type="radio" name="tipoNorma" value="internacional"> Internacional
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Archivo</label>
+        <div class="field-file" id="fileDropZone">
+          <input type="file" id="fArchivo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div>Hacé clic o arrastrá un archivo aquí</div>
+          <div class="fname" id="fArchivoName"></div>
+        </div>
+        <p class="helper-text">Si no adjuntás archivo, se generará un documento de ejemplo descargable.</p>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--outline-navy btn--sm" data-close-modal type="button">Cancelar</button>
+      <button class="btn btn--stamp btn--sm" id="btnGuardarInforme" type="button">Guardar informe</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: AGREGAR INTEGRANTE ============ -->
+<div class="modal-backdrop" id="modalIntegrante">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalIntegranteTitle">
+    <div class="modal__head">
+      <h3 id="modalIntegranteTitle">Agregar integrante</h3>
+      <button class="modal__close" data-close-modal type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="iNombre">Nombre completo</label>
+        <input type="text" id="iNombre" placeholder="Nombre y apellido">
+      </div>
+      <div class="field">
+        <label for="iRol">Rol en el grupo</label>
+        <input type="text" id="iRol" placeholder="Ej. Encargado de normativa nacional">
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--outline-navy btn--sm" data-close-modal type="button">Cancelar</button>
+      <button class="btn btn--stamp btn--sm" id="btnGuardarIntegrante" type="button">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: LOGIN (demo) ============ -->
+<div class="modal-backdrop" id="modalLogin">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalLoginTitle" style="max-width:380px;">
+    <div class="modal__head">
+      <h3 id="modalLoginTitle">Iniciar sesión</h3>
+      <button class="modal__close" data-close-modal type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="lUser">Usuario</label>
+        <input type="text" id="lUser" placeholder="usuario@umsa.bo">
+      </div>
+      <div class="field">
+        <label for="lPass">Contraseña</label>
+        <input type="text" id="lPass" placeholder="••••••••">
+      </div>
+      <p class="helper-text">Acceso de demostración: cualquier dato ingresa al sistema.</p>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--outline-navy btn--sm" data-close-modal type="button">Cancelar</button>
+      <button class="btn btn--stamp btn--sm" id="btnLoginConfirm" type="button">Ingresar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CONTACTO ============ -->
+<div class="modal-backdrop" id="modalContacto">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalContactoTitle">
+    <div class="modal__head">
+      <h3 id="modalContactoTitle">Contáctanos</h3>
+      <button class="modal__close" data-close-modal type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="cNombre">Nombre</label>
+        <input type="text" id="cNombre" placeholder="Tu nombre">
+      </div>
+      <div class="field">
+        <label for="cMensaje">Mensaje</label>
+        <textarea id="cMensaje" placeholder="Escribí tu consulta..."></textarea>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--outline-navy btn--sm" data-close-modal type="button">Cancelar</button>
+      <button class="btn btn--stamp btn--sm" id="btnEnviarContacto" type="button">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ==========================================================
+     RUTAS REALES DE LOS DOCUMENTOS EN EL SERVIDOR (XAMPP)
+     Ajustá estas dos constantes si tu archivo HTML no está en
+     la misma carpeta que "DOCUMENTOS". Según tus capturas:
+     .../htdocs/ANDREA/DOCUMENTOS/NORMATIVA NACIONAL/
+     .../htdocs/ANDREA/DOCUMENTOS/NORMATIVA INTERNACIONAL/
+     Se asume que este HTML vive en la carpeta "ANDREA".
+     ========================================================== */
+  var RUTA_NACIONAL = "DOCUMENTOS/NORMATIVA NACIONAL/";
+  var RUTA_INTERNACIONAL = "DOCUMENTOS/NORMATIVA INTERNACIONAL/";
+
+  var RUTA_DOCUMENTOS = "DOCUMENTOS/";
+
+  var TRABAJO_REALIZADO = [
+    { titulo: "Carátula", archivo: "CARATULA.pdf" },
+    { titulo: "Informe Normas Nacionales", archivo: "INFORME NORMAS NACIONALES.pdf" },
+    { titulo: "Informe Normas Internacionales", archivo: "INFORME NORMAS INTERNACIONALES.pdf" }
+  ];
+
+  function renderTrabajoRealizado(){
+    var grid = document.getElementById('trabajoGrid');
+    if(!grid) return;
+    grid.innerHTML = "";
+    TRABAJO_REALIZADO.forEach(function(doc){
+      var url = encodeURI(RUTA_DOCUMENTOS + doc.archivo);
+      var card = el('div', 'trabajo-card');
+      card.innerHTML =
+        '<div class="trabajo-card__title">' + escapeHtml(doc.titulo) + '</div>' +
+        '<div class="trabajo-card__actions">' +
+          '<a class="btn btn--stamp btn--icon btn--sm" href="'+ url +'" download="'+ escapeHtml(doc.archivo) +'">Descargar</a>' +
+          '<button class="btn btn--outline-navy btn--icon btn--sm" data-trabajo-view="'+ url +'" type="button">Ver en pestaña nueva</button>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function archivoReal(tipo, nombreArchivo){
+    var base = (tipo === 'nacional') ? RUTA_NACIONAL : RUTA_INTERNACIONAL;
+    var url = encodeURI(base + nombreArchivo);
+    return { url: url, name: nombreArchivo };
+  }
+
+  /* ==========================================================
+     ESTADO EN MEMORIA
+     ========================================================== */
+  var state = {
+    nacional: [],
+    internacional: [],
+    integrantes: [],
+    seq: 1
+  };
+
+  var todayLabel = new Date().toLocaleDateString('es-BO', { year:'numeric', month:'long', day:'numeric' });
+
+  /* ==========================================================
+     UTILIDADES
+     ========================================================== */
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  function isPdf(name){
+    return /\.pdf$/i.test(name || "");
+  }
+
+  function showToast(msg, kind){
+    var stack = document.getElementById('toastStack');
+    var t = el('div', 'toast' + (kind === 'danger' ? ' toast--danger' : ''), escapeHtml(msg));
+    stack.appendChild(t);
+    setTimeout(function(){
+      t.classList.add('is-leaving');
+      setTimeout(function(){ t.remove(); }, 220);
+    }, 2600);
+  }
+
+  /* ==========================================================
+     PERSISTENCIA LOCAL (localStorage del navegador)
+     El sistema guarda los informes, integrantes y los datos
+     del encabezado en el navegador donde se abre este archivo,
+     para que sigan ahí la próxima vez que lo abras.
+     ========================================================== */
+  var STORAGE_KEY = "sistema_normativa_umsa_v1";
+  var storageOk = true;
+
+  function saveState(){
+    if(!storageOk) return;
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        nacional: state.nacional,
+        internacional: state.internacional,
+        integrantes: state.integrantes,
+        seq: state.seq
+      }));
+    } catch(err){
+      storageOk = false;
+      console.warn("No se pudo guardar el estado localmente:", err);
+    }
+  }
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return false;
+      var data = JSON.parse(raw);
+      state.nacional = data.nacional || [];
+      state.internacional = data.internacional || [];
+      state.integrantes = data.integrantes || [];
+      state.seq = data.seq || 1;
+      return true;
+    } catch(err){
+      storageOk = false;
+      console.warn("No se pudo leer el estado guardado, se usarán los datos de ejemplo:", err);
+      return false;
+    }
+  }
+
+  function resetToSeed(){
+    if(!confirm("Esto borra todos los informes e integrantes cargados y vuelve a los datos de ejemplo. ¿Continuar?")) return;
+    try{ localStorage.removeItem(STORAGE_KEY); } catch(err){}
+    state.nacional = [];
+    state.internacional = [];
+    state.integrantes = [];
+    state.seq = 1;
+    seed();
+    saveState();
+    showToast("Sistema restablecido a los datos de ejemplo.");
+  }
+
+
+  function makePlaceholderFile(titulo, numero){
+    var content = [
+      "SISTEMA DE NORMATIVA ACADÉMICA",
+      "--------------------------------",
+      "Documento generado automáticamente (ejemplo).",
+      "",
+      "N° de norma: " + numero,
+      "Detalle: " + titulo,
+      "Fecha de carga: " + todayLabel,
+      "",
+      "Reemplazá este archivo adjuntando el documento oficial",
+      "correspondiente al momento de cargar el informe."
+    ].join("\n");
+    var dataUri = "data:text/plain;charset=utf-8," + encodeURIComponent(content);
+    return { url: dataUri, name: (numero || "documento").replace(/[^a-z0-9]+/gi,'_') + ".txt" };
+  }
+
+  /* ==========================================================
+     DATOS SEMILLA — DOCUMENTOS REALES DE TUS CARPETAS
+     "DOCUMENTOS/NORMATIVA NACIONAL" (21 archivos) y
+     "DOCUMENTOS/NORMATIVA INTERNACIONAL" (20 archivos).
+     Estos son los que aparecen por defecto al abrir el sistema
+     o al apretar "Restablecer datos de ejemplo". Desde acá el
+     grupo puede seguir agregando más informes con el botón
+     "Agregar informe" de cada sección, sin perder estos.
+     ========================================================== */
+  function seed(){
+    var nac = [
+      { archivo:"2.-Plan-de-implementacion-de-gobierno-electronico_.pdf", numero:"Plan Gob. Electrónico", detalle:"Plan de implementación de gobierno electrónico" },
+      { archivo:"7_-DS.-N°3246-NORMAS-BASICAS-DEL-SISTEMA-DE-PROGRAMACION-DE-OPERACIONES.pdf", numero:"D.S. N° 3246", detalle:"Normas Básicas del Sistema de Programación de Operaciones" },
+      { archivo:"2013 - DS 1793 - Reglamenta la Ley N° 164.pdf", numero:"D.S. N° 1793", detalle:"Reglamenta la Ley N° 164 de Telecomunicaciones y TIC" },
+      { archivo:"AGENDA-PATRIOTICA_compressed.pdf", numero:"Agenda Patriótica", detalle:"Agenda Patriótica del Bicentenario 2025" },
+      { archivo:"Bolivia_ Decreto Supremo N° 25875, 18 de agosto de 2000.pdf", numero:"D.S. N° 25875", detalle:"Decreto Supremo N° 25875, 18 de agosto de 2000" },
+      { archivo:"Bolivia_ Ley de ciudadanía digital, 12 de julio de 2018.pdf", numero:"Ley de Ciudadanía Digital", detalle:"Ley de Ciudadanía Digital, 12 de julio de 2018" },
+      { archivo:"COD PENAL.pdf", numero:"Código Penal", detalle:"Código Penal Boliviano" },
+      { archivo:"constitucion_bolivia.pdf", numero:"CPE", detalle:"Constitución Política del Estado Plurinacional de Bolivia" },
+      { archivo:"DATOS-PERSONALES-PRESENTACION-ANTEPROYECTO-DE-LEY-2024-firmado.pdf", numero:"Datos Personales", detalle:"Presentación del anteproyecto de Ley de Protección de Datos Personales 2024" },
+      { archivo:"decreto-supremo-2514-creacion-AGETIC.pdf", numero:"D.S. N° 2514", detalle:"Creación de la Agencia de Gobierno Electrónico y Tecnologías de Información y Comunicación (AGETIC)" },
+      { archivo:"decreto-supremo-3251.pdf", numero:"D.S. N° 3251", detalle:"Decreto Supremo N° 3251" },
+      { archivo:"INTERPONIBILIDADA.pdf", numero:"Interoperabilidad", detalle:"Normativa de interoperabilidad de sistemas del Estado" },
+      { archivo:"ley_004_lucha_contra_corrupcion_enriquecimiento.pdf", numero:"Ley N° 004", detalle:"Ley de Lucha Contra la Corrupción, Enriquecimiento Ilícito e Investigación de Fortunas" },
+      { archivo:"ley_164__ley_general_de_telecomunicaciones_tecnologias_de_informacin_y_comunicacion.pdf", numero:"Ley N° 164", detalle:"Ley General de Telecomunicaciones, Tecnologías de Información y Comunicación" },
+      { archivo:"mesicic2_blv_ley_1178_soa_sp.pdf", numero:"Ley N° 1178 (SOA)", detalle:"Sistema de Organización Administrativa - Ley SAFCO" },
+      { archivo:"mesicic2_blv_ley_1178_sp.pdf", numero:"Ley N° 1178", detalle:"Ley de Administración y Control Gubernamentales (SAFCO)" },
+      { archivo:"NORMAS DE AUD DE TECNOLOGIAS DE LA INF.pdf", numero:"NATI", detalle:"Normas de Auditoría de Tecnologías de la Información" },
+      { archivo:"NORMAS GEN DE AUDITORIA GUBER.pdf", numero:"NAG", detalle:"Normas Generales de Auditoría Gubernamental" },
+      { archivo:"REVISTA DIGITAL 2025-firmado.pdf", numero:"Revista Digital 2025", detalle:"Publicación institucional firmada" },
+      { archivo:"SABYS.pdf", numero:"SABYS", detalle:"Sistema de Administración de Bienes y Servicios" },
+      { archivo:"ULTIMO DOCUMENTO.pdf", numero:"S/N", detalle:"Último documento cargado a la carpeta" }
+    ];
+
+    var intl = [
+      { archivo:"16_NIC.pdf", numero:"NIC 16", detalle:"Propiedades, Planta y Equipo" },
+      { archivo:"38_NIC.pdf", numero:"NIC 38", detalle:"Activos Intangibles" },
+      { archivo:"2023-Manual-2023-IESBA, Código de Etica Spanish.pdf", numero:"Código IESBA 2023", detalle:"Manual del Código de Ética IESBA 2023" },
+      { archivo:"2750-New-COSO-2013-Framework-WHITEPAPER-V4.pdf", numero:"COSO 2013", detalle:"Marco Integrado de Control Interno COSO 2013" },
+      { archivo:"COBIT2019-IAIA.pdf", numero:"COBIT 2019", detalle:"Marco de Gobierno y Gestión de TI COBIT 2019" },
+      { archivo:"ISO 33000 (1).pdf", numero:"ISO/IEC 33000", detalle:"Evaluación de procesos - conceptos generales" },
+      { archivo:"iso-25040-2011 (1).pdf", numero:"ISO/IEC 25040", detalle:"Evaluación de calidad de productos de software" },
+      { archivo:"iso-iec-25012-2008 (1).pdf", numero:"ISO/IEC 25012", detalle:"Modelo de calidad de datos" },
+      { archivo:"ISO-IEC-33001-2015.pdf", numero:"ISO/IEC 33001", detalle:"Conceptos y terminología de evaluación de procesos" },
+      { archivo:"ISO-IEC-33003-2015.pdf", numero:"ISO/IEC 33003", detalle:"Requisitos para medición de procesos" },
+      { archivo:"NIA_ES_402.pdf", numero:"NIA-ES 402", detalle:"Consideraciones de auditoría en entidades que utilizan una organización de servicios" },
+      { archivo:"niaes-315.pdf", numero:"NIA-ES 315", detalle:"Identificación y valoración de riesgos de incorrección material" },
+      { archivo:"niaes-330.pdf", numero:"NIA-ES 330", detalle:"Respuestas del auditor a los riesgos valorados" },
+      { archivo:"niaes-500.pdf", numero:"NIA-ES 500", detalle:"Evidencia de auditoría" },
+      { archivo:"nic26.pdf", numero:"NIC 26", detalle:"Contabilización e información financiera sobre planes de beneficios de retiro" },
+      { archivo:"NIIF_16_BV2023_GVT.pdf", numero:"NIIF 16", detalle:"Arrendamientos" },
+      { archivo:"NIIF15_2014_v12112014.pdf", numero:"NIIF 15", detalle:"Ingresos de actividades ordinarias procedentes de contratos con clientes" },
+      { archivo:"NIST.CSWP.29.pdf", numero:"NIST CSWP 29", detalle:"Publicación NIST sobre ciberseguridad" },
+      { archivo:"NIST.SP.800-53r5.pdf", numero:"NIST SP 800-53 Rev.5", detalle:"Controles de seguridad y privacidad para sistemas de información" },
+      { archivo:"NUEVO-MARCO-COSO-ERM-2017.pdf", numero:"COSO ERM 2017", detalle:"Marco de Gestión de Riesgos Empresariales" }
+    ];
+
+    nac.forEach(function(d){ addInforme('nacional', d.numero, d.detalle, "", archivoReal('nacional', d.archivo), true); });
+    intl.forEach(function(d){ addInforme('internacional', d.numero, d.detalle, "", archivoReal('internacional', d.archivo), true); });
+
+    [
+      { nombre:"Chavez Mamani Karen Yamil", rol:"Cod. 22" },
+      { nombre:"Coronel Roque Ana Gladys", rol:"Cod. 29" },
+      { nombre:"Miranda Suxo Paola Andrea", rol:"Cod. 60" },
+      { nombre:"Roque Flores Nelly", rol:"Cod. 81" },
+      { nombre:"Sirpa Limachi Nayra Celeste", rol:"Cod. 82" }
+    ].forEach(function(p){ addIntegrante(p.nombre, p.rol); });
+  }
+
+  /* ==========================================================
+     INFORMES: alta / baja / render
+     ========================================================== */
+  function addInforme(tipo, numero, detalle, sub, fileObj, silent){
+    var item = {
+      id: state.seq++,
+      numero: numero || ("S/N-" + state.seq),
+      detalle: detalle || "Sin detalle",
+      sub: sub || "",
+      fecha: todayLabel,
+      tipo: tipo,
+      fileUrl: null,
+      fileName: null
+    };
+    if(fileObj && fileObj.url){
+      item.fileUrl = fileObj.url;
+      item.fileName = fileObj.name;
+    } else {
+      var ph = makePlaceholderFile(detalle, numero);
+      item.fileUrl = ph.url;
+      item.fileName = ph.name;
+    }
+    state[tipo].push(item);
+    renderTable(tipo);
+    updateCounts();
+    populateIaSelect();
+    saveState();
+    if(!silent) showToast("Informe agregado a normativa " + (tipo === 'nacional' ? 'nacional' : 'internacional') + ".");
+    return item;
+  }
+
+  function removeInforme(tipo, id){
+    state[tipo] = state[tipo].filter(function(x){ return x.id !== id; });
+    renderTable(tipo);
+    updateCounts();
+    populateIaSelect();
+    saveState();
+    showToast("Informe eliminado.", "danger");
+  }
+
+  function clearInformes(tipo){
+    if(state[tipo].length === 0){ showToast("No hay informes para eliminar."); return; }
+    if(!confirm("¿Eliminar todos los informes de normativa " + tipo + "?")) return;
+    state[tipo] = [];
+    renderTable(tipo);
+    updateCounts();
+    populateIaSelect();
+    saveState();
+    showToast("Se eliminaron todos los informes de normativa " + tipo + ".", "danger");
+  }
+  function vincularCarpetaLocal(fileList){
+  var archivos = Array.prototype.slice.call(fileList).filter(function(f){ return isPdf(f.name); });
+  if(archivos.length === 0){ showToast('No se encontraron PDFs en lo que seleccionaste.', 'danger'); return; }
+
+  var porNombre = {};
+  archivos.forEach(function(f){ porNombre[f.name.toLowerCase()] = f; });
+
+  var vinculados = 0;
+  ['nacional','internacional'].forEach(function(tipo){
+    state[tipo].forEach(function(item){
+      var match = porNombre[(item.fileName || '').toLowerCase()];
+      if(match){
+        item.fileUrl = URL.createObjectURL(match);
+        vinculados++;
+      }
+    });
+  });
+
+  renderTable('nacional');
+  renderTable('internacional');
+  showToast(vinculados + ' documento(s) vinculado(s) para esta sesión.');
+}
+
+  function renderTable(tipo){
+    var tbody = document.getElementById(tipo === 'nacional' ? 'tbodyNacional' : 'tbodyInternacional');
+    tbody.innerHTML = "";
+    var list = state[tipo];
+
+    if(list.length === 0){
+      var tr = el('tr','empty-row','<td colspan="4">Todavía no se cargaron informes en esta sección.</td>');
+      tbody.appendChild(tr);
+    } else {
+      list.forEach(function(item){
+        var tr = document.createElement('tr');
+        tr.dataset.search = (item.numero + " " + item.detalle + " " + item.sub).toLowerCase();
+        tr.innerHTML =
+          '<td class="col-num">' + escapeHtml(item.numero) + '</td>' +
+          '<td><span class="detalle-title">' + escapeHtml(item.detalle) + '</span>' +
+          (item.sub ? '<span class="detalle-sub">' + escapeHtml(item.sub) + '</span>' : '') + '</td>' +
+          '<td class="col-file">' +
+            '<a class="file-pill" href="'+ item.fileUrl +'" download="' + escapeHtml(item.fileName) + '" data-view-doc="'+ item.id +'" data-view-tipo="'+ tipo +'">' +
+              '<svg viewBox="0 0 16 16" fill="none"><path d="M8 1v9m0 0l-3.5-3.5M8 10l3.5-3.5M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+              escapeHtml(item.fileName) +
+            '</a>' +
+          '</td>' +
+          '<td class="col-actions"><div class="row-actions">' +
+            '<button class="icon-btn" data-view-doc="'+ item.id +'" data-view-tipo="'+ tipo +'" title="Ver ficha y vista previa" type="button">' +
+              '<svg viewBox="0 0 16 16" fill="none"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/></svg>' +
+            '</button>' +
+            '<button class="icon-btn" data-open-tab="'+ item.id +'" data-open-tab-tipo="'+ tipo +'" title="Abrir en pestaña nueva" type="button">' +
+              '<svg viewBox="0 0 16 16" fill="none"><path d="M6 2h6v6M12 2L6.5 7.5M4 4H2.6C2.3 4 2 4.3 2 4.6v8.8c0 .3.3.6.6.6h8.8c.3 0 .6-.3.6-.6V12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</button>' +
+            '<button class="icon-btn danger" data-del-id="'+ item.id +'" data-del-tipo="'+ tipo +'" title="Eliminar" type="button">' +
+              '<svg viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6 4V2.6C6 2.3 6.3 2 6.6 2h2.8c.3 0 .6.3.6.6V4M4.5 4l.6 9c0 .5.5 1 1 1h3.8c.5 0 1-.5 1-1l.6-9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>' +
+            '</button>' +
+          '</div></td>';
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById(tipo === 'nacional' ? 'fechaNacional' : 'fechaInternacional').textContent = "Actualizado " + todayLabel;
+  }
+
+  function updateCounts(){
+    document.getElementById('countNacional').textContent = state.nacional.length;
+    document.getElementById('countInternacional').textContent = state.internacional.length;
+    document.getElementById('countIntegrantes').textContent = state.integrantes.length;
+
+    var statNac = document.getElementById('statNacional');
+    var statInt = document.getElementById('statInternacional');
+    var statInteg = document.getElementById('statIntegrantes');
+    var statTotal = document.getElementById('statTotal');
+    if(statNac){
+      statNac.textContent = state.nacional.length;
+      statInt.textContent = state.internacional.length;
+      statInteg.textContent = state.integrantes.length;
+      statTotal.textContent = state.nacional.length + state.internacional.length;
+    }
+  }
+
+  /* ==========================================================
+     INTEGRANTES: alta / baja / render
+     ========================================================== */
+  function addIntegrante(nombre, rol){
+    var item = { id: state.seq++, nombre: nombre || "Integrante", rol: rol || "Colaborador" };
+    state.integrantes.push(item);
+    renderRoster();
+    updateCounts();
+    populateIaSelect();
+    saveState();
+    return item;
+  }
+
+  function removeIntegrante(id){
+    state.integrantes = state.integrantes.filter(function(x){ return x.id !== id; });
+    renderRoster();
+    updateCounts();
+    populateIaSelect();
+    saveState();
+  }
+
+  function initials(name){
+    var parts = name.trim().split(/\s+/);
+    return ((parts[0]||"")[0] || "") .toUpperCase() + ((parts[1]||"")[0] || "").toUpperCase();
+  }
+
+  function renderRoster(){
+    var grid = document.getElementById('rosterGrid');
+    grid.innerHTML = "";
+    state.integrantes.forEach(function(p){
+      var card = el('div','roster-card');
+      card.innerHTML =
+        '<div class="roster-card__avatar">' + escapeHtml(initials(p.nombre)) + '</div>' +
+        '<div class="roster-card__name">' + escapeHtml(p.nombre) + '</div>' +
+        '<div class="roster-card__role">' + escapeHtml(p.rol) + '</div>' +
+        '<button class="roster-card__remove" data-del-integrante="'+ p.id +'" type="button">Quitar del grupo</button>';
+      grid.appendChild(card);
+    });
+    var addCard = el('div','roster-add-card');
+    addCard.id = 'btnAddIntegrante';
+    addCard.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Agregar integrante</span>';
+    grid.appendChild(addCard);
+  }
+
+  /* ==========================================================
+     VISOR / EXPEDIENTE (panel izquierdo)
+     ========================================================== */
+  var TIPO_LABEL = { nacional: "Normativa nacional", internacional: "Normativa internacional" };
+
+  function openInDossier(tipo, id){
+    var item = state[tipo].find(function(x){ return x.id === id; });
+    if(!item) return;
+
+    document.getElementById('dossierDefault').style.display = 'none';
+    var docPanel = document.getElementById('dossierDoc');
+    docPanel.classList.add('is-visible');
+
+    document.getElementById('docEyebrow').textContent = TIPO_LABEL[tipo];
+    document.getElementById('docTitle').textContent = item.numero + " — " + item.detalle;
+    document.getElementById('docNum').textContent = item.numero;
+    document.getElementById('docTipo').textContent = TIPO_LABEL[tipo];
+    document.getElementById('docFecha').textContent = item.fecha;
+    document.getElementById('docDesc').textContent = item.sub || "Sin descripción adicional.";
+    document.getElementById('docFileName').textContent = item.fileName;
+
+    // vista previa embebida (solo si es un PDF real, no un data-uri de ejemplo)
+    var frame = document.getElementById('docPreviewFrame');
+    var iframe = document.getElementById('docPreviewIframe');
+    if(isPdf(item.fileName) && item.fileUrl.indexOf('data:text/plain') !== 0){
+      iframe.src = item.fileUrl + "#toolbar=0&view=FitH";
+      frame.style.display = 'block';
+    } else {
+      iframe.src = "";
+      frame.style.display = 'none';
+    }
+
+    var dl = document.getElementById('docDownload');
+    dl.href = item.fileUrl;
+    dl.setAttribute('download', item.fileName);
+
+    var vw = document.getElementById('docView');
+    vw.dataset.fileUrl = item.fileUrl;
+    vw.dataset.fileName = item.fileName;
+
+    var stamp = document.getElementById('sealStamp');
+    stamp.classList.remove('is-stamping');
+    void stamp.offsetWidth; /* reinicia animación */
+    stamp.classList.add('is-stamping');
+
+    document.getElementById('dossier').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+
+  /* ==========================================================
+     ABRIR DOCUMENTO EN PESTAÑA NUEVA
+     Los archivos reales (RUTA_NACIONAL / RUTA_INTERNACIONAL) son
+     URLs normales → se abren directo. Los generados como ejemplo
+     (placeholder) son "data:" URIs, que los navegadores modernos
+     bloquean si se navega a ellos directo en una pestaña nueva;
+     para esos, se abre la pestaña YA (dentro del clic, para no
+     activar el bloqueador de pop-ups) y recién después se le
+     asigna la URL final.
+     ========================================================== */
+  function viewDocument(fileUrl, fileName){
+    if(!fileUrl){ showToast('Este documento no tiene archivo asociado.', 'danger'); return; }
+
+    if(fileUrl.indexOf('data:') !== 0){
+      window.open(fileUrl, '_blank');
+      return;
+    }
+
+    var newTab = window.open('', '_blank');
+    if(!newTab){
+      showToast('El navegador bloqueó la ventana emergente. Habilitala e intentá de nuevo.', 'danger');
+      return;
+    }
+
+    fetch(fileUrl)
+      .then(function(res){ return res.blob(); })
+      .then(function(blob){
+        var blobUrl = URL.createObjectURL(blob);
+        newTab.location.href = blobUrl;
+        setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 60000);
+      })
+      .catch(function(){
+        newTab.close();
+        showToast('No se pudo abrir "' + fileName + '".', 'danger');
+      });
+  }
+  function downloadDocument(fileUrl, fileName){
+    if(!fileUrl){ showToast('Este documento no tiene archivo asociado.', 'danger'); return; }
+    fetch(fileUrl)
+      .then(function(res){ return res.blob(); })
+      .then(function(blob){
+        var blobUrl = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName || 'documento.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(blobUrl); }, 60000);
+      })
+      .catch(function(){
+        showToast('No se pudo descargar "' + fileName + '".', 'danger');
+      });
+  }
+
+  function openInNewTab(tipo, id){
+    var item = state[tipo].find(function(x){ return x.id === id; });
+    if(!item) return;
+    viewDocument(item.fileUrl, item.fileName);
+  }
+
+  /* ==========================================================
+     NAVEGACIÓN POR PESTAÑAS / SECCIONES
+     ========================================================== */
+  var sectionMap = {
+    quienes: 'sec-quienes',
+    nacional: 'sec-nacional',
+    internacional: 'sec-internacional',
+    integrantes: 'sec-integrantes',
+    consejo: 'sec-consejo',
+    etica: 'sec-etica',
+    deportes: 'sec-deportes',
+    servicios: 'sec-servicios'
+  };
+
+  function activateSection(target){
+    Object.keys(sectionMap).forEach(function(key){
+      document.getElementById(sectionMap[key]).classList.toggle('is-active', key === target);
+    });
+    document.querySelectorAll('.tab[data-target]').forEach(function(t){
+      t.classList.toggle('is-active', t.dataset.target === target);
+    });
+    document.querySelectorAll('.tab-menu__item[data-target]').forEach(function(t){
+      t.classList.toggle('is-active', t.dataset.target === target);
+    });
+    closeAllMenus();
+  }
+
+  function closeAllMenus(){
+    document.querySelectorAll('.tab-menu').forEach(function(m){ m.classList.remove('is-open'); });
+    document.querySelectorAll('.tab.has-menu').forEach(function(t){ t.setAttribute('aria-expanded','false'); });
+  }
+
+  /* ==========================================================
+     MODALES
+     ========================================================== */
+  var activeInformeTipo = 'nacional';
+
+  function openModal(id){ document.getElementById(id).classList.add('is-open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('is-open'); }
+
+  function resetInformeForm(){
+    document.getElementById('fNumero').value = "";
+    document.getElementById('fDetalle').value = "";
+    document.getElementById('fSub').value = "";
+    document.getElementById('fArchivo').value = "";
+    document.getElementById('fArchivoName').textContent = "";
+    document.querySelectorAll('#tipoToggle .toggle-opt').forEach(function(o){
+      o.classList.toggle('is-checked', o.dataset.val === activeInformeTipo);
+      o.querySelector('input').checked = (o.dataset.val === activeInformeTipo);
+    });
+  }
+
+  /* ==========================================================
+     BÚSQUEDA
+     ========================================================== */
+  function runSearch(){
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    var rows = document.querySelectorAll('#tbodyNacional tr[data-search], #tbodyInternacional tr[data-search]');
+    var anyMatchNac = false, anyMatchInt = false;
+
+    rows.forEach(function(row){
+      var match = !q || row.dataset.search.indexOf(q) !== -1;
+      row.classList.toggle('is-hidden', !match);
+      if(match){
+        if(row.closest('#tbodyNacional')) anyMatchNac = true;
+        if(row.closest('#tbodyInternacional')) anyMatchInt = true;
+      }
+    });
+
+    if(q){
+      if(anyMatchNac) activateSection('nacional');
+      else if(anyMatchInt) activateSection('internacional');
+      showToast(anyMatchNac || anyMatchInt ? 'Resultados encontrados para "' + q + '".' : 'Sin resultados para "' + q + '".');
+    }
+  }
+
+  /* ==========================================================
+     ASISTENTE IA (Gemini)
+     ========================================================== */
+  var IA_KEY_STORAGE = "sistema_normativa_umsa_gemini_key";
+  // Modelo GA vigente (gemini-2.0-flash fue dado de baja el 1/jun/2026).
+  // Si en el futuro este también deja de funcionar, cambiá el valor acá
+  // por el que figure como "current model" en https://ai.google.dev/gemini-api/docs/models
+  var IA_MODEL = "gemini-2.5-flash";
+  // Clave por defecto: se precarga la primera vez que se abre el sistema.
+  // Si el campo ya tiene una clave guardada en este navegador, esa tiene prioridad.
+  var IA_DEFAULT_KEY = "AQ.Ab8RN6IAIoLd_INIgOWUuoH8vW6UvW17STHKEHNgqkETU1WoRw";
+
+  function populateIaSelect(){
+    var sel = document.getElementById('iaNormaSelect');
+    if(!sel) return;
+    var prevVal = sel.value;
+    sel.innerHTML = "";
+    var optNac = el('optgroup'); optNac.label = "Normativa nacional";
+    var optInt = el('optgroup'); optInt.label = "Normativa internacional";
+    state.nacional.forEach(function(d){
+      var o = el('option'); o.value = 'nacional:' + d.id; o.textContent = d.numero + " — " + d.detalle;
+      optNac.appendChild(o);
+    });
+    state.internacional.forEach(function(d){
+      var o = el('option'); o.value = 'internacional:' + d.id; o.textContent = d.numero + " — " + d.detalle;
+      optInt.appendChild(o);
+    });
+    if(optNac.children.length) sel.appendChild(optNac);
+    if(optInt.children.length) sel.appendChild(optInt);
+    if(prevVal) sel.value = prevVal;
+  }
+
+  function iaAppendMsg(text, kind){
+    var chat = document.getElementById('iaChat');
+    var empty = document.getElementById('iaChatEmpty');
+    if(empty) empty.remove();
+    var msg = el('div', 'ia-msg ia-msg--' + kind, escapeHtml(text).replace(/\n/g,'<br>'));
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+    return msg;
+  }
+  function fetchFileAsBase64(url){
+  return fetch(url)
+    .then(function(res){
+      if(!res.ok) throw new Error('No se pudo leer el archivo (' + res.status + ')');
+      return res.blob();
+    })
+    .then(function(blob){
+      if(blob.size > 14 * 1024 * 1024){
+        throw new Error('el PDF pesa más de 14MB, es demasiado grande para adjuntarlo directo');
+      }
+      return new Promise(function(resolve, reject){
+        var reader = new FileReader();
+        reader.onload = function(){
+          resolve({ mimeType: blob.type || 'application/pdf', base64: reader.result.split(',')[1] });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    });
+}
+
+  function iaPreguntar(){
+  var apiKey = document.getElementById('iaApiKey').value.trim();
+  var pregunta = document.getElementById('iaPregunta').value.trim();
+  var selVal = document.getElementById('iaNormaSelect').value;
+
+  if(!apiKey){ showToast('Ingresá tu API key de Gemini.', 'danger'); return; }
+  if(!selVal){ showToast('Seleccioná primero una norma.', 'danger'); return; }
+  if(!pregunta){ showToast('Escribí una pregunta.', 'danger'); return; }
+
+  try{ localStorage.setItem(IA_KEY_STORAGE, apiKey); } catch(err){}
+
+  var partes = selVal.split(':');
+  var tipo = partes[0], id = Number(partes[1]);
+  var doc = state[tipo].find(function(x){ return x.id === id; });
+  if(!doc){ showToast('No se encontró la norma seleccionada.', 'danger'); return; }
+
+  iaAppendMsg(pregunta, 'user');
+  document.getElementById('iaPregunta').value = "";
+  var loadingMsg = iaAppendMsg('Leyendo el PDF y consultando a la IA...', 'ia');
+  loadingMsg.classList.add('ia-msg--loading');
+
+  var contextoBase = "Sos un asistente académico de auditoría de sistemas. El usuario consulta sobre esta norma:\n" +
+    "Tipo: " + (tipo === 'nacional' ? 'Normativa nacional de Bolivia' : 'Normativa técnica internacional') + "\n" +
+    "N°/Código: " + doc.numero + "\nTítulo: " + doc.detalle + "\n" +
+    (doc.sub ? ("Descripción: " + doc.sub + "\n") : "") +
+    "Archivo: " + doc.fileName + "\n\n";
+
+  var esPdfReal = isPdf(doc.fileName) && doc.fileUrl.indexOf('data:text/plain') !== 0;
+  var origenPromesa = esPdfReal ? fetchFileAsBase64(doc.fileUrl) : Promise.resolve(null);
+
+  origenPromesa
+    .catch(function(err){
+      loadingMsg.textContent = 'No pude leer el PDF (' + err.message + '), respondiendo sin el archivo...';
+      return null;
+    })
+    .then(function(archivo){
+      var parts = [];
+      var contexto;
+      if(archivo){
+        contexto = contextoBase + "Te adjunto el PDF completo de la norma. Basá tu respuesta en su contenido real.\n\nPregunta: " + pregunta;
+        parts.push({ inline_data: { mime_type: archivo.mimeType, data: archivo.base64 } });
+        parts.push({ text: contexto });
+      } else {
+        contexto = contextoBase + "No pude adjuntarte el archivo PDF real, así que respondé según tu conocimiento general y aclaralo.\n\nPregunta: " + pregunta;
+        parts.push({ text: contexto });
+      }
+
+      var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + IA_MODEL + ":generateContent";
+      return fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({ contents: [{ parts: parts }] })
+      });
+    })
+    .then(function(res){
+      return res.json().then(function(data){ return { ok: res.ok, status: res.status, data: data }; });
+    })
+    .then(function(result){
+      loadingMsg.remove();
+      var data = result.data;
+      if(!result.ok){
+        var msgErr = (data && data.error && data.error.message) ? data.error.message : ("Error HTTP " + result.status);
+        iaAppendMsg('Error de la API de Gemini: ' + msgErr, 'ia');
+        return;
+      }
+      var texto = "No se recibió respuesta.";
+      try{ texto = data.candidates[0].content.parts[0].text; }
+      catch(err){
+        if(data.promptFeedback && data.promptFeedback.blockReason){
+          texto = "La consulta fue bloqueada (" + data.promptFeedback.blockReason + ").";
+        }
+      }
+      iaAppendMsg(texto, 'ia');
+    })
+    .catch(function(err){
+      loadingMsg.remove();
+      iaAppendMsg('No se pudo contactar a Gemini: ' + err.message, 'ia');
+    });
+}
+
+  /* ==========================================================
+     EVENTOS
+     ========================================================== */
+  document.addEventListener('DOMContentLoaded', function(){
+    var restored = loadState();
+    if(!restored){
+      seed();
+      saveState();
+    } else {
+      renderTable('nacional');
+      renderTable('internacional');
+      renderRoster();
+      updateCounts();
+      populateIaSelect();
+    }
+    activateSection('nacional');
+    document.getElementById('footYear').textContent = "© " + new Date().getFullYear();
+    renderTrabajoRealizado();
+    // pestañas simples
+    document.querySelectorAll('.tab[data-target]').forEach(function(tab){
+      tab.addEventListener('click', function(){ activateSection(tab.dataset.target); });
+    });
+
+    // pestañas con menú
+    function positionMenu(button, menu){
+      var rect = button.getBoundingClientRect();
+      menu.style.left = Math.round(rect.left) + 'px';
+      menu.style.top = Math.round(rect.bottom + 4) + 'px';
+    }
+
+    document.getElementById('tabNormativa').addEventListener('click', function(e){
+      e.stopPropagation();
+      var menu = document.getElementById('menuNormativa');
+      var willOpen = !menu.classList.contains('is-open');
+      closeAllMenus();
+      if(willOpen){
+        positionMenu(this, menu);
+        menu.classList.add('is-open');
+        this.setAttribute('aria-expanded','true');
+      }
+    });
+    document.getElementById('tabAfiliados').addEventListener('click', function(e){
+      e.stopPropagation();
+      var menu = document.getElementById('menuAfiliados');
+      var willOpen = !menu.classList.contains('is-open');
+      closeAllMenus();
+      if(willOpen){
+        positionMenu(this, menu);
+        menu.classList.add('is-open');
+        this.setAttribute('aria-expanded','true');
+      }
+    });
+    document.querySelectorAll('.tab-menu__item[data-target]').forEach(function(item){
+      item.addEventListener('click', function(){ activateSection(item.dataset.target); });
+    });
+    document.addEventListener('click', closeAllMenus);
+    window.addEventListener('scroll', closeAllMenus, true);
+    window.addEventListener('resize', closeAllMenus);
+
+    // buscador
+    document.getElementById('searchBtn').addEventListener('click', runSearch);
+    document.getElementById('searchInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter') runSearch();
+    });
+    document.getElementById('searchInput').addEventListener('input', function(e){
+      if(e.target.value.trim() === '') runSearch();
+    });
+
+    // abrir modal informe
+    document.querySelectorAll('[data-open-modal]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeInformeTipo = btn.dataset.openModal;
+        resetInformeForm();
+        openModal('modalInforme');
+      });
+    });
+
+    // toggle tipo dentro del modal
+    document.querySelectorAll('#tipoToggle .toggle-opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        document.querySelectorAll('#tipoToggle .toggle-opt').forEach(function(o){ o.classList.remove('is-checked'); });
+        opt.classList.add('is-checked');
+        opt.querySelector('input').checked = true;
+        activeInformeTipo = opt.dataset.val;
+      });
+    });
+
+    // archivo seleccionado
+    document.getElementById('fArchivo').addEventListener('change', function(e){
+      var f = e.target.files[0];
+      document.getElementById('fArchivoName').textContent = f ? f.name : "";
+    });
+
+    // guardar informe
+    document.getElementById('btnGuardarInforme').addEventListener('click', function(){
+      var numero = document.getElementById('fNumero').value.trim();
+      var detalle = document.getElementById('fDetalle').value.trim();
+      var sub = document.getElementById('fSub').value.trim();
+      var fileInput = document.getElementById('fArchivo');
+
+      if(!detalle){
+        showToast('Ingresá al menos el detalle de la norma.', 'danger');
+        return;
+      }
+
+      var tipo = activeInformeTipo;
+      var f = fileInput.files[0];
+
+      if(f){
+        var blobUrl = URL.createObjectURL(f);
+        addInforme(tipo, numero, detalle, sub, { url: blobUrl, name: f.name });
+        closeModal('modalInforme');
+        activateSection(tipo);
+      } else {
+        addInforme(tipo, numero, detalle, sub, null);
+        closeModal('modalInforme');
+        activateSection(tipo);
+      }
+    });
+
+    // eliminar / ver / abrir en pestaña (delegado)
+    document.body.addEventListener('click', function(e){
+      var del = e.target.closest('[data-del-id]');
+      if(del){
+        removeInforme(del.dataset.delTipo, Number(del.dataset.delId));
+        return;
+      }
+      var openTab = e.target.closest('[data-open-tab]');
+      if(openTab){
+        openInNewTab(openTab.dataset.openTabTipo, Number(openTab.dataset.openTab));
+        return;
+      }
+      var trabajoViewBtn = e.target.closest('[data-trabajo-view]');
+      if(trabajoViewBtn){
+        window.open(trabajoViewBtn.dataset.trabajoView, '_blank');
+        return;
+      }
+      var docViewBtn = e.target.closest('#docView');
+      if(docViewBtn){
+        viewDocument(docViewBtn.dataset.fileUrl, docViewBtn.dataset.fileName);
+        return;
+      }
+      var view = e.target.closest('[data-view-doc]');
+      if(view){
+        e.preventDefault();
+        openInDossier(view.dataset.viewTipo, Number(view.dataset.viewDoc));
+        return;
+      }
+      var delInt = e.target.closest('[data-del-integrante]');
+      if(delInt){
+        removeIntegrante(Number(delInt.dataset.delIntegrante));
+        return;
+      }
+      var addInt = e.target.closest('#btnAddIntegrante');
+      if(addInt){
+        document.getElementById('iNombre').value = "";
+        document.getElementById('iRol').value = "";
+        openModal('modalIntegrante');
+        return;
+      }
+    });
+
+    // vaciar tablas
+    document.querySelectorAll('[data-clear]').forEach(function(btn){
+      btn.addEventListener('click', function(){ clearInformes(btn.dataset.clear); });
+    });
+
+    // guardar integrante
+    document.getElementById('btnGuardarIntegrante').addEventListener('click', function(){
+      var nombre = document.getElementById('iNombre').value.trim();
+      var rol = document.getElementById('iRol').value.trim();
+      if(!nombre){ showToast('Ingresá el nombre del integrante.', 'danger'); return; }
+      addIntegrante(nombre, rol || 'Colaborador');
+      closeModal('modalIntegrante');
+      showToast('Integrante agregado al grupo.');
+    });
+
+    // cerrar modales
+    document.querySelectorAll('[data-close-modal]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btn.closest('.modal-backdrop').classList.remove('is-open');
+      });
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(function(bg){
+      bg.addEventListener('click', function(e){ if(e.target === bg) bg.classList.remove('is-open'); });
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        document.querySelectorAll('.modal-backdrop.is-open').forEach(function(bg){ bg.classList.remove('is-open'); });
+      }
+    });
+
+    // login / contacto (demo)
+    document.getElementById('btnLogin') && document.getElementById('btnLogin').addEventListener('click', function(){ openModal('modalLogin'); });
+    document.getElementById('btnLoginConfirm').addEventListener('click', function(){
+      closeModal('modalLogin');
+      showToast('Sesión iniciada correctamente.');
+    });
+    document.getElementById('btnContacto') && document.getElementById('btnContacto').addEventListener('click', function(){ openModal('modalContacto'); });
+    document.getElementById('btnEnviarContacto').addEventListener('click', function(){
+      var nombre = document.getElementById('cNombre').value.trim();
+      if(!nombre){ showToast('Ingresá tu nombre para enviar el mensaje.', 'danger'); return; }
+      closeModal('modalContacto');
+      showToast('Mensaje enviado. ¡Gracias, ' + nombre + '!');
+      document.getElementById('cNombre').value = "";
+      document.getElementById('cMensaje').value = "";
+    });
+    populateIaSelect();
+    try{
+      var savedKey = localStorage.getItem(IA_KEY_STORAGE);
+      document.getElementById('iaApiKey').value = savedKey || IA_DEFAULT_KEY;
+    } catch(err){
+      document.getElementById('iaApiKey').value = IA_DEFAULT_KEY;
+    }
+    document.getElementById('iaEnviar').addEventListener('click', iaPreguntar);
+    document.getElementById('iaPregunta').addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); iaPreguntar(); }
+    });
+    document.getElementById('btnReset').addEventListener('click', resetToSeed);
+  });
+
+})();
+</script>
+</body>
+</html>
